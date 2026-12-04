@@ -236,7 +236,7 @@ function mostraRisultato() {
         <p>${desc}</p>
         <p class="dettaglio">Tempo passato sulla linea della storia vera: <b>${p.corsie}%</b><br>
         Scelte storiche: <b>${p.storiche} su ${p.tot}</b> (${p.scelte}%)</p>
-        <p class="dettaglio">Se la tua fuga è finita prima, le tappe mancanti della storia vera contano come perse.</p>
+        ${stato.percorso.length < 14 ? `<p class="dettaglio">La tua fuga è finita prima della storia vera: le tappe mancanti contano come perse.</p>` : ""}
       </div>
     </div>
     <h3>Il tuo percorso nel rombo</h3>
