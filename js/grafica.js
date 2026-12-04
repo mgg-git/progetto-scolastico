@@ -73,7 +73,20 @@ function berlina(x, y, s, col) { // sagoma della grande berlina
   </g>`;
 }
 
+function folla(y0, col, seed) { // tante teste, picche e bandiere
+  const r = rnd(seed); let g = "";
+  for (let i = 0; i < 46; i++) {
+    const x = r() * 1000, h = 70 + r() * 50;
+    g += `<rect x="${x - 11}" y="${y0 - h + 22}" width="22" height="${h}" rx="9" fill="${col}"/><circle cx="${x}" cy="${y0 - h + 10}" r="12" fill="${col}"/>`;
+    if (r() > 0.8) g += `<path d="M${x + 8} ${y0 - h + 30} L${x + 14} ${y0 - h - 70}" stroke="${col}" stroke-width="3"/><path d="M${x + 14} ${y0 - h - 70} l-5 14 l10 0 z" fill="${col}"/>`;
+    if (r() > 0.95) g += `<path d="M${x} ${y0 - h} v-90" stroke="${col}" stroke-width="3"/><rect x="${x}" y="${y0 - h - 90}" width="16" height="24" fill="#2b4a9a"/><rect x="${x + 16}" y="${y0 - h - 90}" width="16" height="24" fill="#f1ece0"/><rect x="${x + 32}" y="${y0 - h - 90}" width="16" height="24" fill="#c0302a"/>`;
+  }
+  return g;
+}
+
+let _uid = 0;
 function disegnaSfondo(tipo, ora) {
+  const u = ++_uid;
   const [c1, c2, luce] = CIELI[ora] || CIELI.giorno;
   const t = tinta(ora);
   const notte = ora === "notte" || ora === "sera";
@@ -110,10 +123,10 @@ function disegnaSfondo(tipo, ora) {
 
     case "interno":
       scena += `<rect width="1000" height="600" fill="#2a2018"/>`;
-      scena += `<rect x="0" y="0" width="1000" height="600" fill="url(#luceCandela)"/>`;
+      scena += `<rect x="0" y="0" width="1000" height="600" fill="url(#luceCandela${u})"/>`;
       for (let i = 0; i < 5; i++) scena += `<rect x="${40 + i * 200}" y="60" width="160" height="330" fill="none" stroke="#c9a85a" stroke-opacity="0.35" stroke-width="3"/>`;
       scena += `<rect x="400" y="80" width="200" height="280" fill="${c1}"/>`;
-      scena += `<rect x="400" y="80" width="200" height="280" fill="url(#cielo)" opacity="0.9"/>`;
+      scena += `<rect x="400" y="80" width="200" height="280" fill="url(#cielo${u})" opacity="0.9"/>`;
       scena += `<path d="M500 80 v280 M400 220 h200" stroke="#2a2018" stroke-width="8"/>`;
       scena += `<path d="M380 70 q20 160 0 310 M620 70 q-20 160 0 310" stroke="#6b1f2b" stroke-width="40" fill="none"/>`;
       scena += `<rect x="0" y="430" width="1000" height="170" fill="#1a130d"/>`;
@@ -174,6 +187,26 @@ function disegnaSfondo(tipo, ora) {
       scena += `<g fill="${t}"><rect x="455" y="320" width="90" height="35"/><circle cx="470" cy="360" r="14"/><circle cx="530" cy="360" r="14"/><rect x="460" y="300" width="20" height="20"/><rect x="500" y="305" width="30" height="15"/></g>`;
       break;
 
+    case "bastiglia":
+      scena += `<rect x="0" y="470" width="1000" height="130" fill="${t}" opacity="0.9"/>`;
+      scena += `<rect x="250" y="220" width="500" height="260" fill="${t}"/>`;
+      for (let i = 0; i < 4; i++) {
+        const x = 230 + i * 160;
+        scena += `<rect x="${x}" y="160" width="80" height="320" fill="${t}"/>`;
+        for (let k = 0; k < 4; k++) scena += `<rect x="${x + k * 20}" y="146" width="12" height="16" fill="${t}"/>`;
+      }
+      for (let i = 0; i < 6; i++) scena += `<ellipse cx="${300 + i * 90}" cy="${120 - (i % 2) * 30}" rx="${60 + i * 6}" ry="30" fill="#777" opacity="0.35"/>`;
+      scena += `<path d="M720 150 l14 -40 l10 30 l12 -50 l12 60 z" fill="#ff8a3a" opacity="0.8"/>`;
+      scena += folla(560, t, 41);
+      break;
+
+    case "folla":
+      scena += `<path d="M0 380 Q300 340 600 370 T1000 360 V600 H0 Z" fill="${t}" opacity="0.4"/>`;
+      scena += casette(10, 420, t, 15, notte);
+      scena += folla(520, t, 7);
+      scena += folla(600, t, 13);
+      break;
+
     case "fortezza":
       scena += `<path d="M0 420 Q250 260 500 240 Q750 260 1000 420 V600 H0 Z" fill="${t}" opacity="0.7"/>`;
       scena += `<polygon points="300,280 700,280 740,330 260,330" fill="${t}"/>`;
@@ -187,89 +220,87 @@ function disegnaSfondo(tipo, ora) {
 
   return `<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
-      <radialGradient id="luceCandela" cx="0.25" cy="0.6" r="0.8"><stop offset="0" stop-color="#ffcf5a" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      <radialGradient id="vignetta" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>
+      <linearGradient id="cielo${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+      <radialGradient id="luceCandela${u}" cx="0.25" cy="0.6" r="0.8"><stop offset="0" stop-color="#ffcf5a" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      <radialGradient id="vignetta${u}" cx="0.5" cy="0.5" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>
     </defs>
-    <rect width="1000" height="600" fill="url(#cielo)"/>
+    <rect width="1000" height="600" fill="url(#cielo${u})"/>
     ${stelle}
     ${scena}
-    <rect width="1000" height="600" fill="url(#vignetta)"/>
+    <rect width="1000" height="600" fill="url(#vignetta${u})"/>
   </svg>`;
 }
 
-/* ------------------------- MAPPA DEL ROMBO ------------------------- */
+/* ----------------------- IMMAGINI FLUTTUANTI ----------------------- */
 
-// calcola la posizione di ogni scena (con piccoli spostamenti se due scene occupano la stessa casella)
-function posizioniRombo(scene) {
-  const celle = {};
-  for (const [id, s] of Object.entries(scene)) {
-    if (s.col === null) continue;
-    const k = s.col + "|" + s.lane;
-    (celle[k] = celle[k] || []).push(id);
-  }
-  const pos = {};
-  for (const ids of Object.values(celle)) {
-    ids.forEach((id, i) => {
-      const s = scene[id];
-      const off = ids.length > 1 ? (i - (ids.length - 1) / 2) * 0.38 : 0;
-      pos[id] = { col: s.col, lane: s.lane + off };
-    });
-  }
-  return pos;
+function disegnaImmagine(tipo) {
+  if (tipo === "mappa") return disegnaMappaViaggio(true);
+  if (tipo === "chiavi") return `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="300" height="200" fill="#2a2018"/><defs><radialGradient id="lc"><stop offset="0" stop-color="#ffcf5a" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><rect width="300" height="200" fill="url(#lc)"/>
+    <g fill="none" stroke="#d9b45a" stroke-width="8"><circle cx="110" cy="90" r="28"/><circle cx="170" cy="110" r="22"/></g>
+    <g fill="#d9b45a"><rect x="135" y="84" width="90" height="10"/><rect x="200" y="94" width="8" height="18"/><rect x="214" y="94" width="8" height="12"/>
+    <rect x="188" y="106" width="70" height="8" transform="rotate(25 188 106)"/></g></svg>`;
+  const ore = { bastiglia: "giorno", folla: "tramonto", palazzo: "sera", interno: "notte", strada: "alba" };
+  return disegnaSfondo(tipo, ore[tipo] || "giorno");
 }
 
-function disegnaRombo(scene, percorso, opzioni = {}) {
-  const W = 960, H = 420, mx = 40, my = 40;
-  const maxCol = 15;
-  const X = c => mx + (c / maxCol) * (W - 2 * mx);
-  const Y = l => H / 2 - l * ((H - 2 * my) / 4.6);
-  const pos = posizioniRombo(scene);
-  // la scena "riconosciuti" non ha una posizione fissa: la mettiamo vicino a dove è successa
-  percorso.forEach((id, i) => {
-    if (!pos[id] && i > 0) {
-      const p = pos[percorso[i - 1]];
-      pos[id] = { col: Math.min(p.col + 1, maxCol), lane: p.lane > 0 ? 2.3 : -2.3 };
+/* ----------------------- MAPPA DEL VIAGGIO ----------------------- */
+
+const CITTA = {
+  "Parigi": [2.35, 48.86], "Bondy": [2.48, 48.90], "Claye": [2.68, 48.95], "Meaux": [2.88, 48.96],
+  "La Ferté-sous-Jouarre": [3.13, 48.95], "Montmirail": [3.54, 48.87], "Fromentières": [3.72, 48.89], "Étoges": [3.86, 48.89],
+  "Chaintrix": [4.12, 48.90], "Châlons": [4.36, 48.96], "Pont-de-Somme-Vesle": [4.58, 48.99],
+  "Sainte-Menehould": [4.90, 49.09], "Clermont-en-Argonne": [5.07, 49.11], "Varennes": [5.03, 49.23],
+  "Dun": [5.18, 49.38], "Stenay": [5.19, 49.49], "Montmédy": [5.37, 49.52],
+  // città fuori percorso
+  "Reims": [4.03, 49.26], "Soissons": [3.32, 49.38], "Château-Thierry": [3.40, 49.05], "Épernay": [3.95, 49.04],
+  "Sézanne": [3.72, 48.72], "Vitry-le-François": [4.58, 48.72], "Suippes": [4.53, 49.13], "Vouziers": [4.70, 49.40],
+  "Bar-le-Duc": [5.16, 48.77], "Verdun": [5.38, 49.16], "Saint-Mihiel": [5.54, 48.89], "Grandpré": [4.87, 49.34],
+  "Senlis": [2.59, 49.21], "Melun": [2.66, 48.54],
+};
+const TAPPE_VERE = ["Parigi", "Bondy", "Claye", "Meaux", "La Ferté-sous-Jouarre", "Montmirail", "Fromentières", "Étoges", "Chaintrix", "Châlons", "Pont-de-Somme-Vesle", "Sainte-Menehould", "Clermont-en-Argonne", "Varennes"];
+
+function disegnaMappaViaggio(piccola) {
+  const W = 1000, H = 640;
+  const P = ([lon, lat]) => [60 + (lon - 2.25) * 260, 40 + (49.62 - lat) * 520];
+  let g = `<rect width="${W}" height="${H}" fill="#efe2c3"/>`;
+  // fiumi (Marna e Senna stilizzate)
+  g += `<path d="M${P([2.3, 48.84])} C${P([2.9, 48.93])} ${P([3.3, 48.98])} ${P([3.9, 49.04])} S${P([4.4, 48.92])} ${P([4.9, 48.7])}" fill="none" stroke="#7fa3c4" stroke-width="4" opacity=".6"/>`;
+  g += `<text x="${P([3.6, 49.0])[0]}" y="${P([3.6, 49.0])[1] - 8}" font-size="14" font-style="italic" fill="#5f84a8">Marna</text>`;
+  // foresta dell'Argonne
+  g += `<ellipse cx="${P([5.0, 49.18])[0]}" cy="${P([5.0, 49.18])[1]}" rx="60" ry="85" fill="#6b8a4a" opacity=".25"/>`;
+  g += `<text x="${P([4.86, 49.27])[0]}" y="${P([4.86, 49.27])[1]}" font-size="13" font-style="italic" fill="#4a6a2a">Argonne</text>`;
+  // confine
+  g += `<path d="M${P([4.6, 49.62])} C${P([5.0, 49.6])} ${P([5.5, 49.56])} ${P([5.9, 49.5])}" fill="none" stroke="#8c2b2b" stroke-width="3" stroke-dasharray="10 6"/>`;
+  g += `<text x="${P([5.45, 49.6])[0]}" y="${P([5.45, 49.6])[1] - 6}" font-size="13" fill="#8c2b2b">confine · Paesi Bassi austriaci</text>`;
+  // percorso a piedi (fuori da Parigi, a tratteggio)
+  // percorso in carrozza
+  const pts = TAPPE_VERE.map(c => P(CITTA[c]).join(",")).join(" ");
+  g += `<polyline points="${pts}" fill="none" stroke="#8c2b2b" stroke-width="6" stroke-linejoin="round" opacity=".85"/>`;
+  g += `<polyline points="${[P(CITTA["Varennes"]), P(CITTA["Dun"]), P(CITTA["Stenay"]), P(CITTA["Montmédy"])].map(p => p.join(",")).join(" ")}" fill="none" stroke="#8c2b2b" stroke-width="4" stroke-dasharray="8 6" opacity=".7"/>`;
+  for (const [nome, ll] of Object.entries(CITTA)) {
+    const [x, y] = P(ll);
+    const vera = TAPPE_VERE.includes(nome) || ["Montmédy", "Dun", "Stenay"].includes(nome);
+    g += `<circle cx="${x}" cy="${y}" r="${nome === "Parigi" || nome === "Montmédy" ? 9 : vera ? 6 : 4}" fill="${vera ? "#8c2b2b" : "#7a6450"}" stroke="#fff" stroke-width="1.5"/>`;
+    if (!piccola || ["Parigi", "Varennes", "Montmédy", "Châlons", "Reims", "Verdun"].includes(nome)) {
+      const sopra = ["Claye", "La Ferté-sous-Jouarre", "Fromentières", "Pont-de-Somme-Vesle", "Varennes", "Stenay", "Clermont-en-Argonne"].includes(nome);
+      g += `<text x="${x + 8}" y="${y + (sopra ? -10 : 18)}" font-size="${piccola ? 26 : vera ? 16 : 14}" font-weight="${vera ? 600 : 400}" fill="${vera ? "#2b1d12" : "#7a6450"}" ${vera ? "" : 'font-style="italic"'}>${nome}</text>`;
     }
-  });
-
-  let g = "";
-  // contorno del rombo
-  g += `<polygon points="${X(-0.3)},${Y(0)} ${X(3.6)},${Y(2.5)} ${X(7.5)},${Y(2.8)} ${X(14.3)},${Y(2.5)} ${X(15.6)},${Y(0)} ${X(14.3)},${Y(-2.5)} ${X(7.5)},${Y(-2.8)} ${X(3.6)},${Y(-2.5)}" class="rombo-forma"/>`;
-  // corsie
-  [-2, -1, 0, 1, 2].forEach(l => {
-    g += `<line x1="${X(0)}" x2="${X(15)}" y1="${Y(l)}" y2="${Y(l)}" class="${l === 0 ? "corsia-vera" : "corsia"}"/>`;
-  });
-  g += `<text x="${X(8)}" y="${Y(0) + 24}" class="etichetta-asse" text-anchor="middle">STORIA VERA</text>`;
-  g += `<text x="${X(0.2)}" y="${Y(2) - 8}" class="etichetta">alternativa</text>`;
-  g += `<text x="${X(0.2)}" y="${Y(1) - 8}" class="etichetta">variazione</text>`;
-  g += `<text x="${X(0.2)}" y="${Y(-1) + 18}" class="etichetta">variazione</text>`;
-  g += `<text x="${X(0.2)}" y="${Y(-2) + 18}" class="etichetta">alternativa</text>`;
-
-  // collegamenti possibili (tratteggiati)
-  for (const [id, s] of Object.entries(scene)) {
-    for (const c of s.scelte || []) {
-      const a = pos[id], b = pos[c.vai];
-      if (!a || !b || scene[c.vai].col === null) continue;
-      g += `<line x1="${X(a.col)}" y1="${Y(a.lane)}" x2="${X(b.col)}" y2="${Y(b.lane)}" class="link"/>`;
-    }
   }
-  // percorso del giocatore
-  if (percorso.length > 1) {
-    const pts = percorso.filter(id => pos[id]).map(id => `${X(pos[id].col)},${Y(pos[id].lane)}`).join(" ");
-    g += `<polyline points="${pts}" class="percorso${opzioni.anima ? " anima" : ""}"/>`;
+  if (!piccola) {
+    // riquadro: i vicoli di Parigi
+    g += `<g transform="translate(40 430)"><rect width="300" height="190" fill="#f7efdc" stroke="#b08a3e" stroke-width="2"/>
+      <text x="12" y="24" font-size="15" font-weight="600" fill="#2b1d12">A piedi: i vicoli di Parigi</text>
+      <path d="M0 150 C80 140 160 160 300 120" stroke="#7fa3c4" stroke-width="10" fill="none" opacity=".6"/>
+      <text x="200" y="150" font-size="12" font-style="italic" fill="#5f84a8">Senna</text>
+      <rect x="30" y="100" width="80" height="22" fill="#b08a3e" opacity=".5"/><text x="34" y="96" font-size="12">Tuileries</text>
+      <path d="M70 100 l20 -15 l25 -5 l10 -20 l30 -5 l15 -15 l40 -8 l30 -12" fill="none" stroke="#2b4a7a" stroke-width="4" stroke-dasharray="6 5"/>
+      <circle cx="240" cy="20" r="0"/><rect x="232" y="34" width="20" height="14" fill="#2b4a7a"/><text x="200" y="64" font-size="12">Barriera Saint-Martin</text>
+      <text x="12" y="182" font-size="12" font-style="italic" fill="#5a4330">Vai sempre verso nord-est, fino alla barriera.</text></g>`;
+    g += `<g transform="translate(700 560)"><rect width="270" height="64" fill="#f7efdc" stroke="#b08a3e"/>
+      <line x1="12" x2="52" y1="22" y2="22" stroke="#8c2b2b" stroke-width="6"/><text x="60" y="27" font-size="14">strada della berlina</text>
+      <line x1="12" x2="52" y1="46" y2="46" stroke="#8c2b2b" stroke-width="4" stroke-dasharray="8 6"/><text x="60" y="51" font-size="14">ultimo tratto verso Montmédy</text></g>`;
   }
-  // nodi
-  for (const [id, p] of Object.entries(pos)) {
-    const s = scene[id]; if (!s) continue;
-    const visto = percorso.includes(id);
-    const fin = !!s.finale;
-    const cls = ["nodo", visto ? "visto" : "", fin ? "finale" : "", Math.round(p.lane) === 0 ? "vero" : ""].join(" ");
-    if (fin) g += `<rect x="${X(p.col) - 7}" y="${Y(p.lane) - 7}" width="14" height="14" transform="rotate(45 ${X(p.col)} ${Y(p.lane)})" class="${cls}"><title>${s.finale}</title></rect>`;
-    else g += `<circle cx="${X(p.col)}" cy="${Y(p.lane)}" r="${visto ? 7 : 5}" class="${cls}"><title>${s.luogo}</title></circle>`;
-  }
-  const ultimo = percorso[percorso.length - 1];
-  if (pos[ultimo]) g += `<circle cx="${X(pos[ultimo].col)}" cy="${Y(pos[ultimo].lane)}" r="13" class="qui"/>`;
-
-  return `<svg viewBox="0 0 ${W} ${H}" class="mappa-rombo" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mappa del rombo con il tuo percorso">${g}</svg>`;
+  g += `<text x="${W - 20}" y="34" text-anchor="end" font-size="${piccola ? 30 : 22}" font-family="IM Fell English SC, serif" fill="#2b1d12">Da Parigi a Montmédy · 1791</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="EB Garamond, Georgia, serif" class="mappa-viaggio">${g}</svg>`;
 }

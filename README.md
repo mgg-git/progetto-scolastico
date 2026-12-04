@@ -1,48 +1,44 @@
-# Fuga a Varennes – visual novel a scelte
+# Fuga a Varennes – il gioco
 
-Visual novel in HTML, CSS e JavaScript sulla fuga della famiglia reale francese da Parigi a Varennes (20–25 giugno 1791).
+Gioco in HTML, CSS e JavaScript sulla fuga della famiglia reale francese da Parigi a Varennes (20–25 giugno 1791). Funziona anche sul telefono e non serve installare niente: basta aprire `index.html`.
 
-## Come si gioca
+## Com'è fatto
 
-Apri `index.html` in un browser (va bene anche sul telefono). Non serve installare niente.
+1. **Visual novel iniziale.** Immagini fluttuanti e dialoghi spiegano il contesto: la presa della Bastiglia, la famiglia reale portata da Versailles alle Tuileries, Saint-Cloud, il piano di Fersen e Bouillé.
+2. **Esplorazione 3D del palazzo.** Sei Luigi XVI e ti muovi tra le stanze delle Tuileries per trovare i 5 oggetti per fuggire:
+   - 🗝 **Chiavi** (nella toletta della regina)
+   - 🗺 **Mappa** con la strada della berlina e quella a piedi (nello studio del re)
+   - 📜 **Documenti falsi**: il passaporto della baronessa di Korff (dalla governante)
+   - 🎩 **Travestimenti** (nel guardaroba)
+   - 🚪 **Porta segreta** (nell'appartamento vuoto del duca di Villequier)
 
-- Tocca il riquadro del testo per andare avanti, poi scegli cosa fare (anche con i tasti 1, 2, 3).
-- **Sospetto**: quanto la gente ha capito chi siete. A 10 venite riconosciuti.
-- **Ritardo**: le ore perse sul piano. Se arrivi tardi la scorta di Choiseul se ne va, come accadde davvero.
-- Dopo ogni scelta compare la scheda **"Cosa accadde davvero"**.
-- Alla fine c'è il **punteggio di accuratezza storica** e la mappa del tuo percorso.
+   Una sentinella pattuglia la galleria: se ti vede, torni in camera. L'orologio corre: più tardi esci, più ritardo avrai.
+3. **Due modi per fuggire.**
+   - **In carrozza**: devi ricordare la strada esatta della mappa, tappa per tappa. Tre esiti: *morte o prigionia*, *strada sbagliata ma riesci comunque a scappare*, *strada giusta*.
+   - **A piedi**: un labirinto di vicoli con cittadini che ti aiutano (lavandaia, panettiere, prete, ragazzo) e altri che ti ostacolano (Guardia Nazionale, sanculotto, oste).
+4. **Arrivo a Varennes (21 giugno)** con 3 finali: *incontro con le truppe di Bouillé*, *cattura e ritorno forzato a Parigi* (la storia vera), *cattura, ma riesci comunque a fuggire*.
 
-## La struttura a rombo
+Durante il viaggio i riquadri **"Nel frattempo…"** mostrano gli eventi in contemporanea (la scoperta della fuga a Parigi, Choiseul che se ne va, Drouet nei boschi, Bouillé). Alla fine c'è il **punteggio di accuratezza storica** e una tabella che confronta la tua fuga con quella vera.
 
-```
-                 alternativa   ●            ●  ●  ●  ●
-            variazione   ●──●──●──●──●──●──●──●──●──●──◆ RAPITI DALLA CONFRATERNITA
- START ●──●──●──●──●──●──●──●──●──●──●──●──●──●──●──◆   STORIA VERA (asse più lungo)
-            variazione   ●──●──●──●──●──●──●──●──●──●──◆ L'ARRESTO
-                 alternativa   ●  ●        ●  ●  ●
-```
+## Comandi
 
-- La **linea centrale** è la storia vera ed è la più lunga (15 scene), con orari e luoghi presi dalla cronologia reale del 20–25 giugno 1791.
-- Sopra e sotto ci sono **variazioni** (±1), da cui si può tornare alla storia vera.
-- Ai bordi ci sono le **storie alternative** (±2): bivi dove la storia cambia strada.
-- 44 scene e **3 finali**. Qualunque strada si prenda, si arriva sempre a uno di questi:
-  - **La storia vera**: il ritorno a Parigi dopo l'arresto a Varennes.
-  - **L'arresto**: la famiglia viene presa in un altro punto della fuga.
-  - **Rapiti dalla Confraternita**: Arno Dorian e gli Assassini rapiscono il re (finale di fantasia, omaggio ad *Assassin's Creed Unity*, ambientato nella stessa epoca).
-- I riquadri **"Nel frattempo…"** mostrano cosa succede in contemporanea altrove: la scoperta della fuga a Parigi, Choiseul che ritira gli ussari, Drouet che taglia per i boschi, Bouillé che si muove troppo tardi.
-
-**Punteggio** = 50% tempo passato sulla linea centrale + 50% scelte storiche fatte. Se la fuga finisce prima, le tappe mancanti contano come perse.
+- 💻 **W A S D** o frecce per muoverti, trascina con il mouse per guardare, **E** per prendere gli oggetti. Nei vicoli: frecce.
+- 📱 joystick con il pollice sinistro, trascina a destra per guardare, tasto **Usa**. Nei vicoli: swipe o frecce sullo schermo.
 
 ## File
 
 | File | Contenuto |
 |---|---|
 | `index.html` | la pagina del gioco |
-| `css/style.css` | lo stile "pergamena" |
-| `js/storia.js` | **tutte le scene, le scelte e le schede storiche** (il file da modificare per cambiare la storia) |
-| `js/grafica.js` | sfondi disegnati in SVG e mappa del rombo |
-| `js/audio.js` | musica d'atmosfera generata dal browser (fretta, tensione, silenzio) |
-| `js/motore.js` | il motore della visual novel |
+| `css/style.css` | lo stile |
+| `js/dati.js` | **tutti i testi**: intro, oggetti, percorso, incontri, finali, cronologia (il file da modificare per cambiare la storia) |
+| `js/vn.js` | il motore della visual novel |
+| `js/palazzo.js` | il palazzo in 3D |
+| `js/labirinto.js` | i vicoli di Parigi |
+| `js/gioco.js` | lo svolgimento della partita e il punteggio |
+| `js/grafica.js` | sfondi, immagini e mappa del viaggio disegnati in SVG |
+| `js/audio.js` | audio d'atmosfera generato dal browser |
+| `js/lib/three.min.js` | la libreria [Three.js](https://threejs.org) r128 per il 3D (licenza MIT) |
 
 ## Fonti
 
