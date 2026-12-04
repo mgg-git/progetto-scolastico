@@ -31,6 +31,7 @@ const PERSONAGGI = {
   "Romeuf":           { ini: "R",  colore: "#2b5b8c" },
   "Barnave":          { ini: "B",  colore: "#6b2b3b" },
   "Bouillé":          { ini: "BO", colore: "#2b3b2b" },
+  "Arno":             { ini: "A",  colore: "#1c2a44" },
 };
 
 const SCENE = {
@@ -576,136 +577,212 @@ const SCENE = {
     fatto: "La fuga a Varennes distrusse la fiducia nel re. Prima molti francesi credevano a una monarchia costituzionale. Dopo, l'idea di una repubblica divenne sempre più forte.",
   },
 
+  /* ===================== BIVI: qui la storia cambia strada =====================
+   * Non sono finali: da qui si prosegue verso "L'arresto" o "Rapiti dalla Confraternita". */
+
   fine_tuileries: {
-    col: 4, lane: 2, finale: "Scoperti prima di partire",
-    luogo: "Tuileries", data: "21 giugno 1791, notte",
+    col: 4, lane: 2, atto: "Atto I · La fuga dal palazzo",
+    luogo: "Tuileries, cortile dei Principi", data: "21 giugno 1791, notte",
     sfondo: "palazzo", ora: "notte", umore: "tensione",
     testo: [
       "Una sentinella riconosce il passo pesante del re sotto il cappello da valletto.",
       ["Guardia", "Alt! Chi va là? ... Ma... Sire?!"],
-      "In pochi minuti il palazzo è sveglio. Lafayette arriva di corsa. La fuga finisce prima ancora di iniziare.",
+      "Dal palazzo arrivano grida e torce. Lafayette sta correndo verso il cortile.",
+      "In quel momento una porticina di servizio si apre nel muro. Un giovane con un cappuccio scuro vi fa segno di entrare, senza dire una parola.",
+    ],
+    scelte: [
+      { t: "Arrenditi: è inutile resistere", vai: "finale_arresto", h: false },
+      { t: "Segui l'uomo incappucciato nel passaggio", vai: "finale_assassini", h: false },
     ],
     fatto: "Nella realtà la famiglia uscì dalle Tuileries senza essere scoperta. Il pericolo arrivò solo dopo, lungo la strada.",
   },
 
   fine_barriera: {
-    col: 4, lane: -2, finale: "Fermati alla barriera",
+    col: 4, lane: -2, atto: "Atto I · La fuga dal palazzo",
     luogo: "Barriera Saint-Martin", data: "21 giugno 1791, notte",
     sfondo: "strada_citta", ora: "notte", umore: "tensione",
     testo: [
       "Gli invitati alle nozze sono allegri, ma un doganiere nota il bambino vestito da femmina e le mani troppo bianche della \"governante\".",
       ["Guardia", "Fermi tutti! Questi non sono servitori!"],
-      "Riportati alle Tuileries tra le grida, i reali diventano prigionieri veri e propri.",
+      "Sui tetti sopra la barriera, una sagoma scura vi osserva. Poi salta giù, senza un rumore.",
+    ],
+    scelte: [
+      { t: "Alza le mani e consegnati ai doganieri", vai: "finale_arresto", h: false },
+      { t: "Approfitta della confusione e corri verso la sagoma", vai: "finale_assassini", h: false },
     ],
     fatto: "Nella realtà la famiglia uscì da Parigi in fiacre verso le 2, dalla barriera Saint-Martin, e nessuno la fermò.",
   },
 
   fine_regina: {
-    col: 5, lane: -2, finale: "La regina rimasta indietro",
-    luogo: "Parigi", data: "21 giugno 1791",
+    col: 5, lane: -2, atto: "Atto II · La strada per Varennes",
+    luogo: "Parigi e la strada di Bondy", data: "21 giugno 1791, alba",
     sfondo: "strada_citta", ora: "alba", umore: "silenzio",
     testo: [
-      "La berlina parte. All'alba, per le strade di Parigi, una donna sola con un mantello scuro viene fermata da una pattuglia.",
-      "La regina è presa. Il re arriverà forse a Montmédy, ma nessuno in Francia gli perdonerà di aver abbandonato la moglie.",
+      "La berlina parte senza la regina. All'alba, per le strade di Parigi, una donna sola con un mantello scuro cammina in fretta verso la barriera.",
+      "Una pattuglia della Guardia Nazionale la nota. Ma anche qualcun altro la sta seguendo dai tetti.",
+      ["Luigi XVI", "(nella berlina) Non posso lasciarla... non posso."],
+    ],
+    scelte: [
+      { t: "Il re fa tornare indietro la berlina per cercarla", vai: "finale_arresto", h: false },
+      { t: "La regina segue l'uomo che le fa segno da un vicolo", vai: "finale_assassini", h: false },
     ],
     fatto: "Nella realtà la famiglia restò sempre unita: la scelta di non separarsi fu anzi una delle cause della lentezza della fuga.",
   },
 
   fine_sommevesle: {
-    col: 9, lane: -2, finale: "Presi a Somme-Vesle",
+    col: 9, lane: -2, atto: "Atto II · La strada per Varennes",
     luogo: "Pont-de-Somme-Vesle", data: "21 giugno 1791, notte",
     sfondo: "campagna", ora: "notte", umore: "tensione",
     testo: [
       "La folla cresce. Qualcuno porta una lanterna vicino al finestrino.",
       ["Contadino", "È il re! È il re che scappa!"],
-      "La berlina viene circondata. Arriveranno le guardie nazionali di Châlons a prenderla in consegna.",
+      "Da Châlons stanno arrivando le guardie nazionali. Ai margini del bosco, tre figure con il cappuccio aspettano immobili.",
+    ],
+    scelte: [
+      { t: "Aspetta le guardie nazionali di Châlons", vai: "finale_arresto", h: false },
+      { t: "Scendi dalla berlina e corri verso il bosco", vai: "finale_assassini", h: false },
     ],
     fatto: "A Pont-de-Somme-Vesle i contadini erano davvero agitati, ma contro gli ussari, non contro la berlina, che passò senza fermarsi.",
   },
 
   fine_argonne: {
-    col: 11, lane: -2, finale: "Catturati nell'Argonne",
-    luogo: "Una fattoria dell'Argonne", data: "22 giugno 1791",
+    col: 11, lane: -2, atto: "Atto III · La notte di Varennes",
+    luogo: "Una fattoria dell'Argonne", data: "22 giugno 1791, alba",
     sfondo: "bosco", ora: "alba", umore: "silenzio",
     testo: [
       "Il contadino vi apre la porta, vi offre del pane... e manda il figlio di corsa al villaggio.",
-      "All'alba la fattoria è circondata dalle guardie nazionali.",
+      "All'alba si sentono i tamburi delle guardie nazionali. Ma nel fienile c'è un uomo che non avevate visto entrare.",
+      ["Arno", "Se volete vivere, venite con me. Adesso."],
+    ],
+    scelte: [
+      { t: "Resta: non ti fidi di uno sconosciuto", vai: "finale_arresto", h: false },
+      { t: "Segui lo sconosciuto fuori dal retro", vai: "finale_assassini", h: false },
     ],
     fatto: "Nella realtà la famiglia non lasciò mai la strada maestra: fu fermata a Varennes.",
   },
 
   fine_dun: {
-    col: 12, lane: -2, finale: "Una corona nel fango",
+    col: 12, lane: -2, atto: "Atto III · La notte di Varennes",
     luogo: "Dintorni di Dun-sur-Meuse", data: "22 giugno 1791",
     sfondo: "campagna", ora: "giorno", umore: "silenzio",
     testo: [
-      "Dopo una notte di cammino, laceri e affamati, incontrate una pattuglia del reggimento Royal-Allemand.",
-      ["Bouillé", "Sire! In questo stato... Venite, vi portiamo a Montmédy."],
-      "Siete salvi. Ma la notizia arriva a Parigi: il re è fuggito a piedi come un ladro. La Francia si prepara alla guerra contro il suo stesso sovrano.",
+      "Dopo una notte di cammino, laceri e affamati, vedete dei soldati sulla strada. Sono cavalieri di Bouillé o guardie nazionali? Da lontano non si capisce.",
+      "Dietro di voi, tra i cespugli, qualcuno sussurra il vostro vero nome.",
+    ],
+    scelte: [
+      { t: "Vai incontro ai soldati sulla strada", vai: "finale_arresto", h: false },
+      { t: "Voltati verso chi ti ha chiamato", vai: "finale_assassini", h: false },
     ],
     fatto: "Bouillé aspettava davvero con le sue truppe tra Dun, Stenay e Montmédy, ma il re non arrivò mai.",
   },
 
   fine_ponte: {
-    col: 11, lane: 2, finale: "Sangue sul ponte",
+    col: 11, lane: 2, atto: "Atto III · La notte di Varennes",
     luogo: "Varennes, ponte sull'Aire", data: "21 giugno 1791, notte",
     sfondo: "ponte", ora: "notte", umore: "tensione",
     testo: [
       "Le guardie del corpo tentano di spostare il carro che blocca il ponte. Parte un colpo di fucile, poi un altro.",
-      "Nel buio è il caos. La famiglia viene trascinata fuori dalla carrozza.",
-      "La notizia di un re che ha fatto sparare sul suo popolo corre fino a Parigi.",
+      "Nel buio è il caos. Qualcuno spalanca lo sportello della berlina.",
+      ["Arno", "Giù la testa, Maestà! Di qua!"],
+    ],
+    scelte: [
+      { t: "Resta nella berlina e aspetta che finisca", vai: "finale_arresto", h: false },
+      { t: "Afferra la mano dello sconosciuto", vai: "finale_assassini", h: false },
     ],
     fatto: "A Varennes nessuno sparò: il re si arrese pacificamente e non diede mai l'ordine di usare la forza.",
   },
 
   fine_confine: {
-    col: 12, lane: 2, finale: "Salvi a Montmédy",
-    luogo: "Montmédy", data: "22 giugno 1791",
-    sfondo: "fortezza", ora: "alba", umore: "silenzio",
+    col: 12, lane: 2, atto: "Atto III · La notte di Varennes",
+    luogo: "Strada di Stenay, verso Montmédy", data: "22 giugno 1791, alba",
+    sfondo: "fortezza", ora: "alba", umore: "fretta",
     testo: [
-      "All'alba la berlina sale verso la fortezza di Montmédy. Il generale Bouillé si inginocchia davanti al re.",
-      ["Bouillé", "Sire, qui siete al sicuro. L'esercito è con voi."],
-      ["Maria Antonietta", "Ce l'abbiamo fatta..."],
-      "Ma a Parigi l'Assemblea dichiara il re traditore. Ora la Francia ha due governi, e la guerra civile sembra inevitabile.",
+      "All'alba la fortezza di Montmédy è già in vista. Ce l'avete quasi fatta.",
+      "Ma a Stenay la Guardia Nazionale ha saputo del vostro passaggio e ha sbarrato la strada. Choiseul guarda la barricata e impallidisce.",
+      "Un uomo con un mantello e un cappuccio si avvicina a cavallo. Dice di venire da parte di Bouillé e indica un sentiero nel bosco.",
     ],
-    fatto: "Questo è il finale che la famiglia reale sognava, ma non andò così. Il re non arrivò mai a Montmédy: fu fermato a Varennes, a circa 50 km dalla meta.",
+    scelte: [
+      { t: "Prova a passare il posto di blocco", vai: "finale_arresto", h: false },
+      { t: "Fidati dell'uomo col cappuccio e prendi il sentiero", vai: "finale_assassini", h: false },
+    ],
+    fatto: "Il re non arrivò mai vicino a Montmédy: fu fermato a Varennes, a circa 50 km dalla meta.",
   },
 
   fine_guerra: {
-    col: 13, lane: 2, finale: "La guerra civile",
-    luogo: "Varennes", data: "22 giugno 1791",
+    col: 13, lane: 2, atto: "Atto III · La notte di Varennes",
+    luogo: "Varennes", data: "22 giugno 1791, alba",
     sfondo: "ponte", ora: "alba", umore: "fretta",
     testo: [
       "Le sciabole brillano al sole. I cannoni della Guardia Nazionale sparano. Il fiume Aire si tinge di rosso.",
-      "La famiglia reale passa il ponte tra i morti. Ma da quel giorno in Francia il re è il nemico che ha fatto massacrare il suo popolo.",
-      "Scoppia la guerra civile.",
+      "Gli ussari sono troppo pochi contro migliaia di persone. La carica si spezza sul ponte.",
+      "Tra il fumo, una figura incappucciata salta da un tetto all'altro, dritta verso la vostra carrozza.",
+    ],
+    scelte: [
+      { t: "Ordina la resa per fermare la strage", vai: "finale_arresto", h: false },
+      { t: "Lasciati portare via dall'incappucciato", vai: "finale_assassini", h: false },
     ],
     fatto: "Luigi XVI rifiutò sempre di usare la forza contro i francesi, a Varennes come più tardi, il 10 agosto 1792.",
   },
 
   fine_battaglia: {
-    col: 15, lane: 1, finale: "La battaglia di Varennes",
+    col: 14.5, lane: 2, atto: "Atto III · La notte di Varennes",
     luogo: "Varennes, guado dell'Aire", data: "22 giugno 1791, mattina",
     sfondo: "ponte", ora: "giorno", umore: "fretta",
     testo: [
       "I cavalieri del Royal-Allemand cercano un guado e si gettano nel fiume. Le guardie nazionali sparano dalle case.",
-      "Dopo un'ora di combattimento la berlina è libera e corre verso Montmédy, ma dietro di sé lascia decine di morti.",
       ["Maria Antonietta", "A che prezzo, mio Dio... a che prezzo."],
-      "A Parigi l'Assemblea dichiara la patria in pericolo. È la guerra tra il re e la Nazione.",
+      "Nella confusione la berlina resta ferma in mezzo alla piazza. Un giovane in mantello blu scuro si arrampica fino al finestrino.",
     ],
-    fatto: "Bouillé arrivò davvero vicino a Varennes verso le 9 del 22 giugno, ma il re era già partito. Il ponte era sbarrato, i suoi cavalli erano esausti, e non trovando un guado rinunciò.",
+    scelte: [
+      { t: "Aspetta l'esito della battaglia", vai: "finale_arresto", h: false },
+      { t: "Apri lo sportello al giovane", vai: "finale_assassini", h: false },
+    ],
+    fatto: "Bouillé arrivò davvero vicino a Varennes verso le 9 del 22 giugno, ma il re era già partito. Il ponte era sbarrato, i suoi cavalli erano esausti, e rinunciò.",
   },
 
   fine_sospetto: {
-    col: null, lane: -2, finale: "Riconosciuti!",
+    col: null, lane: -2, atto: "Svolta",
     luogo: "Lungo la strada", data: "Giugno 1791",
     sfondo: "villaggio", ora: "notte", umore: "tensione",
     testo: [
       "Troppi sguardi, troppe domande, troppi gesti strani. Qualcuno ha capito chi viaggia nella berlina.",
       ["Contadino", "Suonate le campane! È il re!"],
-      "La strada si riempie di gente armata di forconi e fucili. La fuga finisce qui.",
+      "La strada si riempie di gente armata di forconi e fucili. Solo un vicolo buio resta libero, e in fondo c'è qualcuno che vi aspetta.",
+    ],
+    scelte: [
+      { t: "Arrenditi alla folla", vai: "finale_arresto", h: false },
+      { t: "Infilati nel vicolo buio", vai: "finale_assassini", h: false },
     ],
     fatto: "Il sospetto degli abitanti fu davvero l'arma più forte contro la fuga: la notizia corse di villaggio in villaggio più veloce della berlina.",
+  },
+
+  /* ============================== GLI ALTRI DUE FINALI ============================== */
+
+  finale_arresto: {
+    col: 15, lane: -1, finale: "L'arresto",
+    luogo: "Sulla strada del ritorno", data: "Giugno 1791",
+    sfondo: "strada", ora: "tramonto", umore: "silenzio",
+    testo: [
+      "La Guardia Nazionale circonda la famiglia reale. Questa volta non c'è un procuratore gentile né una casa dove riposare: ci sono baionette, grida e una carrozza scortata da centinaia di uomini armati.",
+      ["Luigi XVI", "Fate di me ciò che volete, ma risparmiate i miei figli."],
+      "Il viaggio verso Parigi è lento e umiliante. In città la notizia corre: il re ha tentato di scappare, e non è arrivato nemmeno a Varennes.",
+      "La fiducia del popolo nel re è distrutta. Come nella storia vera, la strada porta alla caduta della monarchia e alla ghigliottina.",
+    ],
+    fatto: "Anche nella realtà la fuga finì con un arresto e un ritorno a Parigi, ma a Varennes, dopo quasi 24 ore di viaggio e oltre 200 km. Il re fu sospeso e poi, nel 1792, deposto.",
+  },
+
+  finale_assassini: {
+    col: 15, lane: 1, finale: "Rapiti dalla Confraternita",
+    luogo: "Parigi, un rifugio segreto", data: "Giugno 1791",
+    sfondo: "interno", ora: "notte", umore: "tensione",
+    testo: [
+      "Passaggi segreti, tetti, cantine. Quando finalmente vi fermate, siete in una stanza nascosta sotto le strade di Parigi. Intorno a voi uomini e donne con il cappuccio, e un simbolo inciso sul muro.",
+      ["Arno", "Mi chiamo Arno Dorian. Non vi abbiamo salvati, Maestà: vi abbiamo presi. La Confraternita degli Assassini non può lasciare il re di Francia nelle mani dei Templari."],
+      ["Maria Antonietta", "Templari? Assassini? Di che cosa state parlando?"],
+      ["Arno", "Di chi muove davvero i fili di questa Rivoluzione. Da oggi siete sotto la nostra protezione... e sotto la nostra sorveglianza."],
+      "A Parigi nessuno sa più dove sia il re. L'Assemblea dichiara che è stato rapito. La storia di Francia prende una strada che nessun libro racconterà mai.",
+    ],
+    fatto: "Questo finale è pura fantasia. Arno Dorian è il protagonista del videogioco Assassin's Creed Unity (Ubisoft, 2014), ambientato nella Parigi della Rivoluzione francese. Curiosità vera: dopo Varennes l'Assemblea Nazionale sostenne davvero che il re era stato \"rapito\", per salvare la monarchia costituzionale.",
   },
 };
 

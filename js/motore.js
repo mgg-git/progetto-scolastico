@@ -291,7 +291,7 @@ function apriIstruzioni() {
     <h2>Come si gioca</h2>
     <p>Guidi le decisioni della famiglia reale durante la fuga da Parigi, nel giugno 1791. Tocca il riquadro del testo per andare avanti, poi scegli cosa fare.</p>
     <h3>Il rombo</h3>
-    <p>La storia è fatta a rombo. La <b>linea centrale</b>, la più lunga, è la <b>storia vera</b>. Sopra e sotto ci sono linee parallele più corte: le <b>variazioni</b> e le <b>storie alternative</b>. Con le tue scelte ti sposti tra le linee. Dalle variazioni puoi ancora tornare alla storia vera, ma più ti allontani dal centro, prima la tua storia può finire.</p>
+    <p>La storia è fatta a rombo. La <b>linea centrale</b>, la più lunga, è la <b>storia vera</b>. Sopra e sotto ci sono linee parallele più corte: le <b>variazioni</b> e le <b>storie alternative</b>. Con le tue scelte ti sposti tra le linee. Dalle variazioni puoi ancora tornare alla storia vera. I finali sono tre: <b>la storia vera</b>, <b>l'arresto</b> e <b>rapiti dalla Confraternita</b>. Qualunque strada prendi, arrivi sempre a uno di questi.</p>
     <div class="mappa-box">${disegnaRombo(SCENE, [])}</div>
     <h3>Nel frattempo…</h3>
     <p>I riquadri tratteggiati con la clessidra ⧗ mostrano cosa succede <b>nello stesso momento</b> in un altro luogo: a Parigi, nei boschi, tra i soldati che dovrebbero proteggerti.</p>

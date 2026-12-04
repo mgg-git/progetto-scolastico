@@ -235,7 +235,7 @@ function disegnaRombo(scene, percorso, opzioni = {}) {
 
   let g = "";
   // contorno del rombo
-  g += `<polygon points="${X(-0.3)},${Y(0)} ${X(3.6)},${Y(2.5)} ${X(7.5)},${Y(2.8)} ${X(13.4)},${Y(2.5)} ${X(15.5)},${Y(0)} ${X(13.4)},${Y(-2.5)} ${X(7.5)},${Y(-2.8)} ${X(3.6)},${Y(-2.5)}" class="rombo-forma"/>`;
+  g += `<polygon points="${X(-0.3)},${Y(0)} ${X(3.6)},${Y(2.5)} ${X(7.5)},${Y(2.8)} ${X(14.3)},${Y(2.5)} ${X(15.6)},${Y(0)} ${X(14.3)},${Y(-2.5)} ${X(7.5)},${Y(-2.8)} ${X(3.6)},${Y(-2.5)}" class="rombo-forma"/>`;
   // corsie
   [-2, -1, 0, 1, 2].forEach(l => {
     g += `<line x1="${X(0)}" x2="${X(15)}" y1="${Y(l)}" y2="${Y(l)}" class="${l === 0 ? "corsia-vera" : "corsia"}"/>`;
