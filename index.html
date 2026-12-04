@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a130d">
+  <title>Fuga a Varennes</title>
+  <meta name="description" content="Visual novel a scelte sulla fuga di Luigi XVI a Varennes, giugno 1791, con punteggio di accuratezza storica.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- SCHERMATA TITOLO -->
+  <section id="titolo" class="schermata attiva">
+    <div class="pergamena">
+      <p class="sopratitolo">Parigi · 20 giugno 1791</p>
+      <h1>Fuga a Varennes</h1>
+      <div class="fregio">⚜</div>
+      <p class="sottotitolo">Una visual novel a scelte sulla fuga di Luigi XVI e Maria Antonietta.<br>Seguirai la storia vera o la riscriverai?</p>
+      <div class="menu">
+        <button id="btn-continua" class="bottone" hidden>Continua la partita</button>
+        <button id="btn-inizia" class="bottone">Nuova partita</button>
+        <button id="btn-istruzioni" class="bottone secondario">Come si gioca</button>
+        <button id="btn-dossier" class="bottone secondario">Dossier storico</button>
+      </div>
+      <label class="opzione"><input type="checkbox" id="opzione-schede" checked> Mostra la scheda "Cosa accadde davvero" dopo ogni scelta</label>
+      <p class="piccolo">L'audio parte con la partita: puoi spegnerlo con 🔊 in alto.</p>
+    </div>
+  </section>
+
+  <!-- SCHERMATA DI GIOCO -->
+  <section id="gioco" class="schermata">
+    <div id="sfondo" aria-hidden="true"></div>
+
+    <header id="barra">
+      <div class="info">
+        <div id="atto"></div>
+        <div><span id="luogo"></span> · <span id="data"></span></div>
+      </div>
+      <div class="indicatori">
+        <div class="indicatore" title="Quanto la gente sospetta di voi">
+          <span class="etic">Sospetto <b id="val-sospetto">0/10</b></span>
+          <div class="barra"><div id="barra-sospetto"></div></div>
+        </div>
+        <div class="indicatore" title="Ore di ritardo sul piano">
+          <span class="etic">Ritardo</span>
+          <b id="val-ritardo">in orario</b>
+        </div>
+        <button id="btn-mappa" class="corsie-btn" aria-label="Mostra la mappa del rombo">
+          <span id="corsie"><span data-l="2"></span><span data-l="1"></span><span data-l="0"></span><span data-l="-1"></span><span data-l="-2"></span></span>
+          <span id="nome-corsia"></span>
+        </button>
+      </div>
+      <div class="comandi">
+        <button id="btn-audio" class="icona" aria-label="Attiva audio">🔇</button>
+        <button id="btn-dossier2" class="icona" aria-label="Dossier storico">📜</button>
+        <button id="btn-menu" class="icona" aria-label="Menu">☰</button>
+      </div>
+    </header>
+
+    <div id="palco">
+      <div id="ritratto"></div>
+      <div id="scelte"></div>
+      <div id="dialogo">
+        <div id="nome"></div>
+        <p id="testo" aria-live="polite"></p>
+        <div id="avanti">▼</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHERMATA RISULTATO -->
+  <section id="risultato" class="schermata">
+    <div id="risultato-contenuto" class="pergamena larga"></div>
+  </section>
+
+  <!-- SCHEDA / FINESTRA -->
+  <div id="modale" role="dialog" aria-modal="true">
+    <div class="scheda">
+      <button id="modale-chiudi" class="icona chiudi" aria-label="Chiudi">✕</button>
+      <div id="modale-contenuto"></div>
+    </div>
+  </div>
+
+  <script src="js/storia.js"></script>
+  <script src="js/grafica.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/motore.js"></script>
+</body>
+</html>

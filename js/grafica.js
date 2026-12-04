@@ -235,12 +235,12 @@ function disegnaRombo(scene, percorso, opzioni = {}) {
 
   let g = "";
   // contorno del rombo
-  g += `<polygon points="${X(0)},${Y(0)} ${X(4)},${Y(2.45)} ${X(12)},${Y(2.45)} ${X(15.4)},${Y(0)} ${X(12)},${Y(-2.45)} ${X(4)},${Y(-2.45)}" class="rombo-forma"/>`;
+  g += `<polygon points="${X(-0.3)},${Y(0)} ${X(3.6)},${Y(2.5)} ${X(7.5)},${Y(2.8)} ${X(13.4)},${Y(2.5)} ${X(15.5)},${Y(0)} ${X(13.4)},${Y(-2.5)} ${X(7.5)},${Y(-2.8)} ${X(3.6)},${Y(-2.5)}" class="rombo-forma"/>`;
   // corsie
   [-2, -1, 0, 1, 2].forEach(l => {
     g += `<line x1="${X(0)}" x2="${X(15)}" y1="${Y(l)}" y2="${Y(l)}" class="${l === 0 ? "corsia-vera" : "corsia"}"/>`;
   });
-  g += `<text x="${X(15.2)}" y="${Y(0) - 10}" class="etichetta-asse" text-anchor="end">STORIA VERA</text>`;
+  g += `<text x="${X(8)}" y="${Y(0) + 24}" class="etichetta-asse" text-anchor="middle">STORIA VERA</text>`;
   g += `<text x="${X(0.2)}" y="${Y(2) - 8}" class="etichetta">alternativa</text>`;
   g += `<text x="${X(0.2)}" y="${Y(1) - 8}" class="etichetta">variazione</text>`;
   g += `<text x="${X(0.2)}" y="${Y(-1) + 18}" class="etichetta">variazione</text>`;
