@@ -97,11 +97,14 @@ function mostraRiga() {
   const riga = righe[indiceRiga];
   const box = $("#dialogo");
   const ritratto = $("#ritratto");
-  let nome = "", frase = riga;
+  let nome = "", frase = riga, intanto = false;
   if (Array.isArray(riga)) { nome = riga[0]; frase = riga[1]; }
+  else if (riga && riga.intanto) { intanto = true; frase = riga.t; }
   box.classList.toggle("narratore", !nome);
-  $("#nome").textContent = nome;
-  if (nome && PERSONAGGI[nome]) {
+  box.classList.toggle("intanto", intanto);
+  $("#gioco").classList.toggle("in-intanto", intanto);
+  $("#nome").textContent = intanto ? "Nel frattempo · " + riga.intanto : nome;
+  if (!intanto && nome && PERSONAGGI[nome]) {
     const p = PERSONAGGI[nome];
     ritratto.innerHTML = `<div class="medaglione" style="--c:${p.colore}"><span>${p.ini}</span></div><div class="cartiglio">${nome}</div>`;
     ritratto.classList.add("visibile");
@@ -198,8 +201,8 @@ function scegli(c) {
 function calcolaPunteggio() {
   const valoreCorsia = { 0: 100, 1: 50, 2: 0 };
   const visitate = stato.percorso.map(id => SCENE[id]);
-  // la storia vera dura 14 scene e 13 scelte: una fuga finita prima conta le tappe mancanti come "non storiche"
-  const LUNGHEZZA_VERA = 14, SCELTE_VERE = 13;
+  // la storia vera dura 15 scene e 14 scelte: una fuga finita prima conta le tappe mancanti come "non storiche"
+  const LUNGHEZZA_VERA = 15, SCELTE_VERE = 14;
   const corsie = visitate.reduce((a, s) => a + valoreCorsia[Math.abs(s.lane)], 0) / Math.max(visitate.length, LUNGHEZZA_VERA);
   const tot = Math.max(stato.scelte.length, SCELTE_VERE);
   const storiche = stato.scelte.filter(c => c.h).length;
@@ -236,7 +239,7 @@ function mostraRisultato() {
         <p>${desc}</p>
         <p class="dettaglio">Tempo passato sulla linea della storia vera: <b>${p.corsie}%</b><br>
         Scelte storiche: <b>${p.storiche} su ${p.tot}</b> (${p.scelte}%)</p>
-        ${stato.percorso.length < 14 ? `<p class="dettaglio">La tua fuga è finita prima della storia vera: le tappe mancanti contano come perse.</p>` : ""}
+        ${stato.percorso.length < 15 ? `<p class="dettaglio">La tua fuga è finita prima della storia vera: le tappe mancanti contano come perse.</p>` : ""}
       </div>
     </div>
     <h3>Il tuo percorso nel rombo</h3>
@@ -290,6 +293,8 @@ function apriIstruzioni() {
     <h3>Il rombo</h3>
     <p>La storia è fatta a rombo. La <b>linea centrale</b>, la più lunga, è la <b>storia vera</b>. Sopra e sotto ci sono linee parallele più corte: le <b>variazioni</b> e le <b>storie alternative</b>. Con le tue scelte ti sposti tra le linee. Dalle variazioni puoi ancora tornare alla storia vera, ma più ti allontani dal centro, prima la tua storia può finire.</p>
     <div class="mappa-box">${disegnaRombo(SCENE, [])}</div>
+    <h3>Nel frattempo…</h3>
+    <p>I riquadri tratteggiati con la clessidra ⧗ mostrano cosa succede <b>nello stesso momento</b> in un altro luogo: a Parigi, nei boschi, tra i soldati che dovrebbero proteggerti.</p>
     <h3>Sospetto e ritardo</h3>
     <p><b>Sospetto</b>: quanto la gente ha capito chi siete. Se arriva a ${SOSPETTO_MAX}, venite riconosciuti.<br>
     <b>Ritardo</b>: le ore perse rispetto al piano. Se arrivi troppo tardi, la scorta non ti aspetterà.</p>

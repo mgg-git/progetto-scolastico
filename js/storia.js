@@ -78,11 +78,12 @@ const SCENE = {
 
   tuileries: {
     col: 2, lane: 0, atto: "Atto I · La fuga dal palazzo",
-    luogo: "Tuileries, camera del re", data: "20 giugno 1791, ore 23",
+    luogo: "Tuileries, camera del re", data: "20 giugno 1791, ore 22:30 – 23:30",
     sfondo: "interno", ora: "notte", umore: "tensione",
     testo: [
-      "È la notte del 20 giugno. La fuga, già rimandata più volte, è fissata per stanotte.",
-      "Madame de Tourzel ha già portato fuori i bambini. Il Delfino Luigi Carlo, sei anni, è vestito da bambina: per tutti si chiamerà Aglaé.",
+      "20 giugno. Tutto il giorno si è finto che fosse un giorno normale: dalle 17 alle 19 la regina ha portato i figli a passeggio a Tivoli, alle 20:30 il Delfino ha cenato come sempre.",
+      "Da dodici notti il cavaliere di Coigny esce dal palazzo alla stessa ora, vestito e truccato come il re. Le guardie si sono abituate a vedere \"il re\" uscire di sera.",
+      { intanto: "Petit Carrousel, ore 22:30", t: "Madame de Tourzel è uscita con i bambini ed è salita su un fiacre guidato da Fersen, travestito da cocchiere. Il Delfino Luigi Carlo, sei anni, è vestito da bambina: per tutti si chiamerà Aglaé. Fersen fa giri a vuoto per le strade per depistare, poi aspetta al Petit Carrousel." },
       "Nei documenti Madame de Tourzel è la ricca \"baronessa di Korff\". La regina è la governante \"Madame Rochet\". Il re è il suo intendente, \"monsieur Durand\".",
       "Come ogni sera inizia il coucher, la cerimonia in cui il re va a letto davanti ai cortigiani. Ma stasera il generale Lafayette si trattiene più del solito a chiacchierare.",
       ["Lafayette", "Una serata tranquilla, Maestà. Parigi dorme."],
@@ -92,7 +93,7 @@ const SCENE = {
       { t: "Recita il coucher fino in fondo, con calma", vai: "regina_persa", h: true, ef: { ritardo: 0.5 } },
       { t: "Congeda Lafayette in fretta, fingendo un gran sonno", vai: "sospetto_lafayette", h: false, ef: { sospetto: 2 } },
     ],
-    fatto: "La sera del 20 giugno Lafayette e il suo aiutante Romeuf fecero la solita visita di cortesia al coucher del re, ritardando la partenza. Il re aspettò che tutti se ne andassero, poi si fece mettere a letto e uscì vestito da valletto.",
+    fatto: "La sera del 20 giugno Lafayette e il suo aiutante Romeuf fecero la solita visita di cortesia al coucher del re, ritardando la partenza. Il re aspettò che tutti se ne andassero, poi si fece mettere a letto e alle 23:30 si travestì da valletto. Per dodici notti il cavaliere di Coigny era uscito alla stessa ora imitando il re, così le guardie non fecero caso a lui.",
   },
 
   divisi: {
@@ -124,27 +125,27 @@ const SCENE = {
     ],
     scelte: [
       { t: "Continua a piedi per i vicoli di Parigi", vai: "vicoli", h: false, ef: { sospetto: 1 } },
-      { t: "È troppo rischioso: raggiungi la carrozza di Fersen in rue de l'Échelle", vai: "regina_persa", h: true, ef: { ritardo: 0.5 } },
+      { t: "È troppo rischioso: raggiungi il fiacre di Fersen al Petit Carrousel", vai: "regina_persa", h: true, ef: { ritardo: 0.5 } },
     ],
-    fatto: "In parte è vero: la notte del 20 giugno i membri della famiglia lasciarono il palazzo a piedi, uno alla volta e travestiti. Poi però salirono su una carrozza da noleggio guidata da Fersen, che li aspettava in rue de l'Échelle. Nessuno pensò di attraversare Parigi a piedi.",
+    fatto: "In parte è vero: la notte del 20 giugno i membri della famiglia lasciarono il palazzo a piedi, uno alla volta e travestiti. Poi però salirono su una carrozza da noleggio guidata da Fersen, che li aspettava al Petit Carrousel. Nessuno pensò di attraversare Parigi a piedi.",
   },
 
   regina_persa: {
     col: 3, lane: 0, atto: "Atto I · La fuga dal palazzo",
-    luogo: "Rue de l'Échelle, vicino al Louvre", data: "21 giugno 1791, ore 0:30",
+    luogo: "Petit Carrousel, vicino al Louvre", data: "20 – 21 giugno 1791, ore 23:30 – 0:30",
     sfondo: "strada_citta", ora: "notte", umore: "tensione",
     testo: [
-      "Fersen, travestito da cocchiere, aspetta su una carrozza da noleggio. Dentro ci sono già i bambini, Madame de Tourzel, Madame Élisabeth e il re.",
+      "Fersen, travestito da cocchiere, aspetta sul fiacre. Dentro ci sono già i bambini, Madame de Tourzel, Madame Élisabeth e il re, uscito travestito da valletto.",
       "Manca la regina.",
-      "Uscita dal palazzo con una guardia del corpo, si è persa nelle stradine intorno al Louvre. A un certo punto ha visto passare a pochi metri la carrozza di Lafayette, illuminata dalle torce, e si è nascosta nell'ombra.",
-      ["Luigi XVI", "Mezz'ora... dov'è finita?"],
+      { intanto: "Cortile delle Tuileries, poco prima", t: "Uscita dal palazzo con una guardia del corpo, la regina ha incrociato la carrozza di Lafayette con la sua scorta, illuminata dalle torce. Si è nascosta nell'ombra e poi, nel buio, ha sbagliato strada." },
+      ["Luigi XVI", "È quasi un'ora... dov'è finita?"],
       ["Fersen", "Maestà, ogni minuto conta. Il piano ha orari precisi: gli ussari ci aspettano a Pont-de-Somme-Vesle."],
     ],
     scelte: [
       { t: "Aspetta la regina, costi quel che costi", vai: "villette", h: true, ef: { ritardo: 1 } },
       { t: "Parti senza di lei: vi raggiungerà con un'altra vettura", vai: "senza_regina", h: false, ef: { sospetto: 1 } },
     ],
-    fatto: "Maria Antonietta si perse davvero nelle strade intorno al Louvre e arrivò alla carrozza verso le 0:35, circa mezz'ora dopo il previsto. Secondo il racconto tradizionale si nascose al passaggio della carrozza di Lafayette. Il re l'aspettò.",
+    fatto: "Maria Antonietta incrociò la carrozza scortata di Lafayette, si nascose e si smarrì nel buio. Salì sul fiacre solo verso le 0:30, con circa un'ora di ritardo. Il re l'aspettò.",
   },
 
   sospetto_lafayette: {
@@ -166,7 +167,7 @@ const SCENE = {
 
   partenza_veloce: {
     col: 3, lane: 1, atto: "Atto I · La fuga dal palazzo",
-    luogo: "Barriera di Saint-Martin", data: "20 giugno 1791, ore 23:30",
+    luogo: "Barriera Saint-Martin", data: "20 giugno 1791, ore 23:30",
     sfondo: "strada_citta", ora: "notte", umore: "fretta",
     testo: [
       "Le due carrozze leggere superano le barriere di Parigi a pochi minuti di distanza. Nessuno le guarda due volte: sembrano vetture qualsiasi.",
@@ -187,24 +188,24 @@ const SCENE = {
     testo: [
       "Camminate per un'ora nei vicoli bui. Il Delfino è stanco e piange. La regina ha le scarpe rovinate dal fango.",
       ["Mme de Tourzel", "Il bambino non ce la fa più. E la barriera è ancora lontana."],
-      ["Malden", "Alla barriera controllano chiunque esca a piedi di notte. Ho sentito che stasera c'è una festa di nozze tra i doganieri..."],
+      ["Malden", "Alla barriera Saint-Martin controllano chiunque esca a piedi di notte. Però ho sentito che stasera c'è una festa di nozze tra i doganieri..."],
     ],
     scelte: [
       { t: "Prova a passare a piedi, mescolati agli invitati alle nozze", vai: "fine_barriera", h: false, ef: { sospetto: 3 } },
       { t: "Manda Malden a chiamare la berlina che aspetta fuori città", vai: "villette", h: false, ef: { ritardo: 2 } },
     ],
-    fatto: "Il dettaglio delle nozze è vero: secondo le fonti, alla barriera della Villette i doganieri stavano festeggiando un matrimonio e lasciarono passare la carrozza senza controlli. Ma la famiglia viaggiava in carrozza, non a piedi.",
+    fatto: "Nella realtà nessuno attraversò Parigi a piedi: la famiglia uscì dalla città in fiacre verso le 2 di notte, dalla barriera Saint-Martin, senza essere fermata.",
   },
 
   /* ============================== ATTO II ============================== */
 
   villette: {
     col: 4, lane: 0, atto: "Atto II · La strada per Varennes",
-    luogo: "Barriera della Villette → Bondy", data: "21 giugno 1791, ore 1:20 – 2:30",
+    luogo: "Barriera Saint-Martin → Bondy", data: "21 giugno 1791, ore 2 circa",
     sfondo: "strada", ora: "notte", umore: "fretta",
     testo: [
-      "Alla barriera della Villette i doganieri festeggiano un matrimonio. Nessuno controlla la carrozza.",
-      "A Bondy aspetta la grande berlina verde e gialla. Tre ex guardie del corpo, Malden, Moustier e Valory, in livrea gialla da corriere, sono pronte a scortarla. Due cameriere seguono in un calesse.",
+      "Verso le 2 il fiacre esce da Parigi dalla barriera Saint-Martin. Poco fuori aspetta la grande berlina verde e gialla a sei cavalli: la famiglia passa da una carrozza all'altra, porta a porta, senza mettere piede a terra.",
+      "Tre ex guardie del corpo, Malden, Moustier e Valory, in livrea gialla da corriere, sono pronte a scortarla. A Bondy, al primo cambio di cavalli, si unisce il cabriolet con le due cameriere.",
       ["Fersen", "Maestà, qui le mie strade si dividono dalle vostre. Ma posso ancora venire con voi fino a Montmédy, se lo ordinate."],
       ["Luigi XVI", "Conte, avete già fatto tanto per noi..."],
     ],
@@ -212,7 +213,7 @@ const SCENE = {
       { t: "Ringrazia Fersen e lascialo partire per Bruxelles", vai: "chaintrix", h: true },
       { t: "Chiedi a Fersen di restare e guidare il viaggio", vai: "fersen_resta", h: false, ef: { ritardo: -0.5 } },
     ],
-    fatto: "Fersen guidò la carrozza da noleggio fuori Parigi e lasciò la famiglia a Bondy. Il re non volle che uno straniero li accompagnasse oltre, e Fersen partì verso il Belgio. Nessuno, sulla berlina, conosceva bene il percorso e gli orari del piano.",
+    fatto: "Fersen guidò il fiacre fuori Parigi; verso le 2 la famiglia passò porta a porta sulla berlina e a Bondy Fersen la lasciò. Il re non volle che uno straniero li accompagnasse oltre, e Fersen partì verso il Belgio. Nessuno, sulla berlina, conosceva bene il percorso e gli orari del piano.",
   },
 
   senza_regina: {
@@ -228,7 +229,7 @@ const SCENE = {
       { t: "Aspetta la regina fino all'ultimo", vai: "chaintrix", h: false, ef: { ritardo: 1.5, sospetto: 1 } },
       { t: "Prosegui senza di lei", vai: "fine_regina", h: false },
     ],
-    fatto: "Nella realtà il re non partì mai senza la moglie. Il vero problema fu il tempo perso aspettando: a Bondy la berlina arrivò con oltre un'ora di ritardo sul programma.",
+    fatto: "Nella realtà il re non partì mai senza la moglie. Il vero problema fu il tempo perso aspettando: la regina salì sul fiacre con circa un'ora di ritardo e la berlina lasciò Parigi solo verso le 2.",
   },
 
   strada_libera: {
@@ -244,7 +245,7 @@ const SCENE = {
       { t: "Rallentate: siete in anticipo, riposatevi a Châlons", vai: "chalons", h: true, ef: { ritardo: 1.5 } },
       { t: "Tirate dritto fino a Pont-de-Somme-Vesle", vai: "ussari", h: false },
     ],
-    fatto: "La vera berlina era lenta. Montmirail fu raggiunta con circa tre ore di ritardo, Châlons con quasi quattro. Il ritardo crebbe ad ogni tappa.",
+    fatto: "La vera berlina era lenta. Tra Meaux, Montmirail e Chaintrix perse altro tempo con un guasto e le soste, e arrivò a Châlons verso le 16 con quasi tre ore di ritardo.",
   },
 
   fersen_resta: {
@@ -266,49 +267,51 @@ const SCENE = {
 
   chaintrix: {
     col: 5, lane: 0, atto: "Atto II · La strada per Varennes",
-    luogo: "Fromentières – Chaintrix", data: "21 giugno 1791, pomeriggio",
-    sfondo: "campagna", ora: "giorno", umore: "silenzio",
+    luogo: "Meaux, Montmirail, Étoges, Fromentières, Chaintrix", data: "21 giugno 1791, alba e mattina",
+    sfondo: "campagna", ora: "alba", umore: "silenzio",
     testo: [
-      "Il sole è alto, fa caldo. Il re, sollevato di essere lontano da Parigi, scende a sgranchirsi le gambe e parla con i contadini.",
-      "Poco dopo Chaintrix i cavalli cadono e i finimenti si rompono. Bisogna riparare.",
+      "Alle prime luci, sulla strada dopo Meaux, si rompono le tirelle, le cinghie che legano i cavalli alla berlina. Bisogna fermarsi a riparare: si perde da mezz'ora a un'ora.",
+      { intanto: "Parigi, ore 7 circa", t: "Alle Tuileries un valletto entra nella camera del re e trova il letto vuoto. In poche ore tutta Parigi lo sa: suonano le campane, la folla invade il palazzo, Lafayette manda corrieri su tutte le strade che escono dalla città." },
+      "Ai cambi di cavalli, a Montmirail, Étoges, Fromentières, il re, sollevato di essere lontano da Parigi, scende a sgranchirsi le gambe e parla con i contadini.",
       ["Contadino", "Bella carrozza, monsieur. Andate lontano?"],
       ["Luigi XVI", "Molto lontano, amico mio. Com'è il raccolto quest'anno?"],
-      "A Chaintrix il mastro di posta sembra riconoscere qualcuno. La regina regala un oggetto d'argento.",
+      "A Chaintrix il mastro di posta riconosce il re. Ma non dice niente a nessuno e lo lascia ripartire.",
     ],
     scelte: [
-      { t: "Chiacchiera con i contadini mentre riparano i finimenti", vai: "chalons", h: true, ef: { ritardo: 1, sospetto: 1 } },
+      { t: "Scendi a chiacchierare con i contadini ai cambi di cavalli", vai: "chalons", h: true, ef: { ritardo: 1, sospetto: 1 } },
       { t: "Resta chiuso nella berlina con le tendine abbassate", vai: "chalons", h: false, ef: { ritardo: 0.5 } },
     ],
-    fatto: "Le fonti raccontano che il re scese più volte dalla berlina e parlò con la gente. Dopo Chaintrix i cavalli caddero e i finimenti si spezzarono: servì circa mezz'ora per ripararli. A ogni sosta qualcuno poteva riconoscere il re.",
+    fatto: "Alle prime luci del 21 giugno si ruppero le tirelle della berlina e si perse da mezz'ora a un'ora. Durante i cambi di cavalli il re parlò con i contadini; a Chaintrix fu riconosciuto, ma nessuno lo fermò. Intanto, verso le 7, a Parigi si scopriva la fuga.",
   },
 
   chalons: {
     col: 6, lane: 0, atto: "Atto II · La strada per Varennes",
-    luogo: "Châlons", data: "21 giugno 1791, pomeriggio",
+    luogo: "Châlons-sur-Marne", data: "21 giugno 1791, ore 16 – 16:30",
     sfondo: "villaggio", ora: "giorno", umore: "tensione",
     testo: [
       "Châlons è la città più grande del percorso. La berlina cambia cavalli alla posta di monsieur Viet.",
-      "Una piccola folla si raduna intorno alla carrozza. Qualcuno applaude, qualcuno guarda con troppa attenzione.",
-      ["Mme de Tourzel", "Siamo in ritardo di quasi quattro ore. Speriamo che gli ussari ci abbiano aspettato."],
+      "La gente si raduna intorno alla carrozza, saluta e applaude i viaggiatori. Qualcuno guarda con troppa attenzione.",
+      ["Mme de Tourzel", "Siamo in ritardo di quasi tre ore. Speriamo che gli ussari ci abbiano aspettato."],
       ["Luigi XVI", "Dopo Châlons saremo al sicuro. La scorta ci aspetta a Pont-de-Somme-Vesle."],
+      { intanto: "Pont-de-Somme-Vesle, nelle stesse ore", t: "Il duca di Choiseul aspetta da mezzogiorno con 40 ussari. Ma intorno a lui i contadini si armano e la campana suona a martello: credono che i soldati siano venuti a riscuotere le tasse. La berlina non arriva..." },
     ],
     scelte: [
       { t: "Riparti in fretta verso Pont-de-Somme-Vesle", vai: "sommevesle", h: true },
       { t: "Saluta la folla dal finestrino", vai: "sommevesle", h: false, ef: { sospetto: 2 } },
     ],
-    fatto: "A Châlons la berlina arrivò con circa quattro ore di ritardo. Alcune persone probabilmente riconobbero il re, ma nessuno lo fermò. Luigi XVI credeva che superata Châlons il pericolo fosse finito.",
+    fatto: "La berlina transitò da Châlons tra le 16 e le 16:30, con quasi tre ore di ritardo; la popolazione salutò e applaudì i viaggiatori. Luigi XVI credeva che superata Châlons il pericolo fosse finito.",
   },
 
   sommevesle: {
     col: 7, lane: 0, atto: "Atto II · La strada per Varennes",
-    luogo: "Pont-de-Somme-Vesle", data: "21 giugno 1791, ore 18",
+    luogo: "Pont-de-Somme-Vesle", data: "21 giugno 1791, ore 18 circa",
     sfondo: "campagna", ora: "tramonto", umore: "tensione",
     testo: s => s.ritardo < 1.5 ? [
       "Ecco il ponte. E là, sulla collina, i mantelli blu degli ussari di Lauzun!",
       ["Choiseul", "Maestà! Siete in orario, Dio sia lodato. I miei quaranta ussari sono ai vostri ordini."],
     ] : [
       "Ecco il ponte. Ma dove dovevano esserci gli ussari del duca di Choiseul... non c'è nessuno.",
-      "Choiseul aspettava da ore. I contadini, insospettiti da tutti quei soldati, pensavano che fossero venuti a riscuotere le tasse e si erano fatti minacciosi. Il messaggio portato dal parrucchiere della regina, Léonard, parlava di un tesoro e non di una carrozza. Credendo che la famiglia non sarebbe più arrivata, Choiseul se n'è andato con i suoi uomini attraverso i campi.",
+      "Verso le 17:30, circondato da contadini armati al suono della campana a martello, e credendo che la famiglia non sarebbe più arrivata, Choiseul ha ritirato i suoi 40 ussari attraverso i campi. Il parrucchiere della regina, Léonard, ha ripetuto lungo la strada che la carrozza non sarebbe passata.",
       ["Maria Antonietta", "Siamo soli."],
     ],
     scelte: [
@@ -316,7 +319,7 @@ const SCENE = {
       { t: "Prosegui senza scorta verso Sainte-Menehould", vai: "stemenehould", se: s => s.ritardo >= 1.5, h: true },
       { t: "Fermati ad aspettare che gli ussari tornino", vai: "attesa", se: s => s.ritardo >= 1.5, h: false, ef: { ritardo: 1, sospetto: 2 } },
     ],
-    fatto: "Choiseul, con circa 40 ussari, aspettò a Pont-de-Somme-Vesle fino a metà pomeriggio. La berlina, attesa verso le 14:30, era in grave ritardo e i contadini del posto erano diffidenti. Choiseul se ne andò e mandò a dire che la carrozza non sarebbe passata. Il parrucchiere Léonard ripeté il messaggio lungo la strada, facendo allontanare anche altri distaccamenti.",
+    fatto: "Verso le 18 la berlina arrivò a Pont-de-Somme-Vesle e non trovò nessuna scorta. Il duca di Choiseul, circondato da contadini armati al suono della campana a martello, aveva ritirato i suoi 40 ussari verso le 17:30: mezz'ora prima. Il parrucchiere Léonard ripeté lungo la strada che la carrozza non sarebbe passata, facendo allontanare anche altri distaccamenti.",
   },
 
   ussari: {
@@ -352,21 +355,22 @@ const SCENE = {
 
   stemenehould: {
     col: 9, lane: 0, atto: "Atto II · La strada per Varennes",
-    luogo: "Sainte-Menehould", data: "21 giugno 1791, ore 20 circa",
+    luogo: "Sainte-Menehould", data: "21 giugno 1791, ore 19:30 – 20",
     sfondo: "villaggio", ora: "tramonto", umore: "tensione",
     testo: [
       "Sainte-Menehould. Cambio di cavalli. Il mastro di posta è un ex dragone di 28 anni, Jean-Baptiste Drouet.",
       "Drouet guarda dentro la berlina. Quel signore grassottello con la faccia stanca... dove l'ha già visto?",
       "Tira fuori dalla tasca un assegnato da 50 lire. Sulla banconota c'è il ritratto del re.",
       ["Drouet", "(tra sé) Non può essere..."],
-      "In città ci sono dei dragoni fedeli al re, ma la popolazione li circonda e li disarma.",
+      "In città ci sono dei dragoni fedeli al re. Drouet li vede prepararsi a partire dietro la berlina... e capisce.",
+      { intanto: "Strada di Châlons, nelle stesse ore", t: "I corrieri dell'Assemblea, Romeuf e Bayon, galoppano verso est con l'ordine di fermare il re. Sono alcune ore dietro la berlina." },
     ],
     scelte: [
-      { t: "Tieni la testa bassa e riparti in fretta", vai: "varennes", h: true, ef: { sospetto: 2 } },
+      { t: "Tieni la testa bassa e riparti in fretta verso Clermont", vai: "clermont", h: true, ef: { sospetto: 2 } },
       { t: "Ordina ai dragoni di trattenere il mastro di posta", vai: "dragoni_ribelli", h: false, ef: { sospetto: 3 } },
       { t: "Lascia la strada maestra e taglia per i boschi dell'Argonne", vai: "bosco", h: false, ef: { ritardo: 1 } },
     ],
-    fatto: "Drouet riconobbe il re, secondo la tradizione confrontando il suo volto con il ritratto su un assegnato. Lì per lì non fece nulla. Poco dopo arrivò la notizia della fuga da Parigi, e verso le 21 Drouet e il suo amico Guillaume partirono a cavallo all'inseguimento, prendendo una scorciatoia nel bosco.",
+    fatto: "Tra le 19:30 e le 20 il mastro di posta Jean-Baptiste Drouet riconobbe il profilo del re confrontandolo con un assegnato da 50 lire. Vedendo i dragoni prepararsi a seguire la berlina, diede l'allarme. Alle 21 partì all'inseguimento con Jean Guillaume.",
   },
 
   dragoni: {
@@ -387,7 +391,7 @@ const SCENE = {
 
   dragoni_ribelli: {
     col: 10, lane: 1, atto: "Atto II · La strada per Varennes",
-    luogo: "Sainte-Menehould", data: "21 giugno 1791, sera",
+    luogo: "Sainte-Menehould – Clermont", data: "21 giugno 1791, sera",
     sfondo: "villaggio", ora: "notte", umore: "tensione",
     testo: [
       "I dragoni esitano. Intorno a loro la gente grida: «Viva la Nazione!»",
@@ -418,21 +422,39 @@ const SCENE = {
 
   /* ============================== ATTO III ============================== */
 
+  clermont: {
+    col: 9.5, lane: 0, atto: "Atto II · La strada per Varennes",
+    luogo: "Clermont-en-Argonne", data: "21 giugno 1791, ore 21:30 circa",
+    sfondo: "villaggio", ora: "notte", umore: "tensione",
+    testo: [
+      "Clermont. Qui aspetta il colonnello conte di Damas con 145 dragoni. Ma le strade sono piene di gente sospettosa.",
+      ["Mme Élisabeth", "Fratello, ci sono i soldati! Siamo salvi?"],
+      "Damas si avvicina alla berlina e parla a bassa voce con il re. Ha paura che la folla si ribelli: non vuole muovere la scorta.",
+      { intanto: "Nei boschi dell'Argonne, nello stesso momento", t: "Drouet e Guillaume sanno che la berlina ha preso la strada di Varennes. Invece di passare per Clermont tagliano per i boschi, al galoppo nel buio, per arrivare prima di lei." },
+    ],
+    scelte: [
+      { t: "Prosegui senza scorta: meglio non provocare la folla", vai: "varennes", h: true, ef: { ritardo: 0.5 } },
+      { t: "Ordina a Damas di scortarvi con tutti i suoi dragoni", vai: "dragoni_ribelli", h: false, ef: { sospetto: 2 } },
+    ],
+    fatto: "Verso le 21:30, a Clermont-en-Argonne, il colonnello de Damas con 145 dragoni non mosse la scorta per timore della folla. Quando più tardi diede l'ordine di partire, i suoi soldati si rifiutarono. Intanto Drouet tagliava per i boschi evitando la città e superava la berlina.",
+  },
+
   varennes: {
     col: 10, lane: 0, atto: "Atto III · La notte di Varennes",
-    luogo: "Varennes-en-Argonne, città alta", data: "21 giugno 1791, ore 23",
+    luogo: "Varennes-en-Argonne, città alta", data: "21 giugno 1791, ore 23:15 – 23:30",
     sfondo: "villaggio", ora: "notte", umore: "tensione",
     testo: [
       "Varennes. Una cittadina divisa in due dal fiume Aire. Qui dovevano esserci i cavalli freschi.",
       "Ma i cavalli non ci sono. Il cambio è stato spostato nella città bassa, al di là del ponte, e nessuno l'ha detto ai viaggiatori. Il postiglione bussa alle porte nel buio.",
-      "Due cavalieri passano di corsa accanto alla berlina: sono Drouet e Guillaume. Svegliano il procuratore del comune, il droghiere Jean-Baptiste Sauce, e bloccano il ponte con un carro di mobili.",
+      "Due cavalieri passano di corsa accanto alla berlina: sono Drouet e Guillaume. Svegliano il procuratore del comune, il droghiere Jean-Baptiste Sauce, e sbarrano il ponte sull'Aire con un carro.",
+      "La berlina viene fermata sotto una volta, vicino alla casa di Sauce.",
       ["Sauce", "Signori, i passaporti, prego. Ordini della municipalità."],
     ],
     scelte: [
       { t: "Mostra il passaporto della baronessa di Korff", vai: "casa_sauce", h: true },
       { t: "Ordina alle guardie del corpo di forzare il ponte", vai: "fine_ponte", h: false, ef: { sospetto: 3 } },
     ],
-    fatto: "Verso le 23 la berlina si fermò all'ingresso di Varennes perché non trovava il cambio di cavalli, spostato nella città bassa. Drouet e Guillaume arrivarono pochi minuti dopo, avvertirono il procuratore Sauce e bloccarono il ponte sull'Aire. La Guardia Nazionale prese le armi.",
+    fatto: "Tra le 23:15 e le 23:30 la berlina arrivò a Varennes. I cavalli di ricambio erano stati spostati nella città bassa senza avvisare il re. Drouet sbarrò il ponte sull'Aire con un carro e la berlina fu fermata sotto una volta, presso la casa del procuratore Sauce.",
   },
 
   varennes_scorta: {
@@ -453,21 +475,23 @@ const SCENE = {
 
   casa_sauce: {
     col: 11, lane: 0, atto: "Atto III · La notte di Varennes",
-    luogo: "Varennes, casa del procuratore Sauce", data: "22 giugno 1791, notte",
+    luogo: "Varennes, casa del procuratore Sauce", data: "22 giugno 1791, ore 1 – 6",
     sfondo: "interno", ora: "notte", umore: "silenzio",
     testo: [
       "Il passaporto è in regola, firmato dal ministro. Ma Sauce è prudente: con la scusa che è troppo tardi per ripartire, fa salire la famiglia nella sua casa, sopra la bottega.",
       "Viene chiamato il giudice Destez, che anni prima è stato a Versailles.",
       ["Destez", "(inginocchiandosi) Ah! Sire..."],
+      "Verso le 2 il re smette di fingere.",
       ["Luigi XVI", "Ebbene sì, sono il vostro re."],
-      "Durante la notte arrivano Choiseul, Goguelat e Damas con pochi ussari. Verso le 5:30 arriva il comandante Deslon.",
+      "Durante la notte arrivano Choiseul, Goguelat e Damas con pochi ussari. Provano a liberare la famiglia, ma la folla e la Guardia Nazionale li bloccano. Verso le 5:30 arriva il comandante Deslon.",
+      { intanto: "Dintorni di Stenay, prima dell'alba", t: "Il generale Bouillé ha aspettato tutta la notte notizie che non arrivano. Quando finalmente sa che il re è fermo a Varennes, fa montare a cavallo il reggimento Royal-Allemand. Ma Varennes è lontana." },
       ["Deslon", "Sire, i miei cavalieri possono aprirvi la strada con la forza. Datemi l'ordine."],
     ],
     scelte: [
       { t: "Rifiuta: niente sangue, aspetta l'arrivo di Bouillé", vai: "romeuf", h: true, ef: { ritardo: 1 } },
       { t: "Accetta: che gli ussari aprano la strada con la forza", vai: "scontro", h: false, ef: { sospetto: 2 } },
     ],
-    fatto: "Il giudice Jacques Destez riconobbe ufficialmente il re, che ammise la sua identità. Nella notte arrivarono Choiseul, Damas e Goguelat, e verso le 5:30 il comandante Deslon offrì di liberare la famiglia con la forza. Luigi XVI rifiutò: non voleva spargimento di sangue e sperava nell'arrivo di Bouillé.",
+    fatto: "Il giudice Jacques Destez riconobbe il re, che verso le 2 ammise la propria identità. Fallì il tentativo di liberazione di Choiseul, Damas e Goguelat. Il re rifiutò di usare la forza: non voleva spargimento di sangue e sperava nell'arrivo di Bouillé.",
   },
 
   scontro: {
@@ -488,10 +512,10 @@ const SCENE = {
 
   romeuf: {
     col: 13, lane: 0, atto: "Atto III · La notte di Varennes",
-    luogo: "Varennes, casa Sauce", data: "22 giugno 1791, ore 7",
+    luogo: "Varennes, casa Sauce", data: "22 giugno 1791, ore 6 – 7",
     sfondo: "interno", ora: "alba", umore: "tensione",
     testo: [
-      "All'alba arrivano da Parigi Romeuf, l'aiutante di Lafayette, e l'ufficiale Bayon. Portano il decreto dell'Assemblea Nazionale che ordina di fermare la famiglia reale.",
+      "Alle 6 arrivano da Parigi Romeuf, l'aiutante di Lafayette, e l'ufficiale Bayon. Portano il decreto dell'Assemblea Nazionale che ordina di fermare la famiglia reale.",
       ["Romeuf", "(a voce bassa, imbarazzato) Sire... è un ordine dell'Assemblea."],
       ["Luigi XVI", "Non c'è più re in Francia."],
       "La regina strappa il decreto e lo getta a terra: non vuole che tocchi il letto dove dormono i suoi figli.",
@@ -501,7 +525,7 @@ const SCENE = {
       { t: "Obbedisci al decreto e risali sulla berlina", vai: "ritorno", h: true },
       { t: "Prendi tempo: Bouillé non può essere lontano", vai: "bouille_tardi", h: false, ef: { ritardo: 1, sospetto: 2 } },
     ],
-    fatto: "Romeuf e Bayon arrivarono verso le 7 del mattino con il decreto dell'Assemblea. Il re cercò di prendere tempo, ma verso le 8 la berlina ripartì per Parigi. Il reggimento Royal-Allemand di Bouillé arrivò poco dopo, quando ormai era troppo tardi.",
+    fatto: "Alle 6 giunsero Bayon e Romeuf con il decreto dell'Assemblea. Il re cercò di prendere tempo, ma alle 7 il convoglio ripartì verso Parigi. Bouillé arrivò alle 9, troppo tardi.",
   },
 
   bouille_tardi: {
@@ -522,11 +546,12 @@ const SCENE = {
 
   ritorno: {
     col: 14, lane: 0, atto: "Epilogo · Il ritorno",
-    luogo: "Strada per Parigi", data: "22 – 25 giugno 1791",
+    luogo: "Châlons e Dormans", data: "22 – 23 giugno 1791",
     sfondo: "strada", ora: "giorno", umore: "silenzio",
     testo: [
-      "La berlina torna indietro lentamente, in mezzo a una folla immensa. Il viaggio di ritorno dura quattro giorni.",
-      "Vicino a Épernay salgono sulla carrozza i tre commissari dell'Assemblea. Due di loro, il giovane avvocato Antoine Barnave e Jérôme Pétion, si siedono in mezzo alla famiglia reale.",
+      "La berlina torna indietro lentamente, scortata da circa 6.000 guardie nazionali e da una folla immensa. Il 22 alle 23:30 arriva a Châlons.",
+      { intanto: "Parigi, gli stessi giorni", t: "L'Assemblea sospende il re dalle sue funzioni. Sui muri compaiono manifesti: chi applaudirà il re sarà frustato, chi lo insulterà sarà impiccato." },
+      "La mattina del 23, tra Épernay e Dormans, salgono a bordo i commissari dell'Assemblea: Barnave, Pétion e Latour-Maubourg. Il giovane avvocato Antoine Barnave e Jérôme Pétion si siedono in mezzo alla famiglia reale.",
       ["Barnave", "Madame, non tutti i rivoluzionari vogliono la fine della monarchia."],
     ],
     scelte: [
@@ -540,11 +565,11 @@ const SCENE = {
 
   finale_storico: {
     col: 15, lane: 0, finale: "La storia vera",
-    luogo: "Parigi, Tuileries", data: "25 giugno 1791, sera",
+    luogo: "Parigi: barriera des Ternes, Champs-Élysées, Tuileries", data: "25 giugno 1791, pomeriggio e sera",
     sfondo: "palazzo", ora: "tramonto", umore: "silenzio",
     testo: [
-      "La berlina entra a Parigi dagli Champs-Élysées. Migliaia di persone sono in strada, ma nessuno parla. I manifesti dicono: «Chi applaudirà il re sarà bastonato, chi lo insulterà sarà impiccato.»",
-      "Le guardie nazionali tengono il fucile rovesciato, come a un funerale.",
+      "La berlina entra a Parigi dalla barriera des Ternes e scende lungo gli Champs-Élysées. Migliaia di persone sono in strada, ma nessuno parla e nessuno si toglie il cappello davanti al re.",
+      "Le guardie nazionali tengono il fucile rovesciato, come a un funerale. Alle Tuileries il re viene messo sotto sorveglianza.",
       "Il re è sospeso dalle sue funzioni. Il 17 luglio, al Campo di Marte, la Guardia Nazionale spara sulla folla che firma una petizione per la repubblica. Ad agosto Austria e Prussia firmano la Dichiarazione di Pillnitz.",
       "Nessuno si fida più del re. Nell'agosto 1792 la monarchia cade. Luigi XVI sarà ghigliottinato il 21 gennaio 1793, Maria Antonietta il 16 ottobre dello stesso anno.",
     ],
@@ -565,14 +590,14 @@ const SCENE = {
 
   fine_barriera: {
     col: 4, lane: -2, finale: "Fermati alla barriera",
-    luogo: "Barriera della Villette", data: "21 giugno 1791, notte",
+    luogo: "Barriera Saint-Martin", data: "21 giugno 1791, notte",
     sfondo: "strada_citta", ora: "notte", umore: "tensione",
     testo: [
       "Gli invitati alle nozze sono allegri, ma un doganiere nota il bambino vestito da femmina e le mani troppo bianche della \"governante\".",
       ["Guardia", "Fermi tutti! Questi non sono servitori!"],
       "Riportati alle Tuileries tra le grida, i reali diventano prigionieri veri e propri.",
     ],
-    fatto: "Alla vera barriera la carrozza passò indisturbata proprio grazie ai festeggiamenti dei doganieri.",
+    fatto: "Nella realtà la famiglia uscì da Parigi in fiacre verso le 2, dalla barriera Saint-Martin, e nessuno la fermò.",
   },
 
   fine_regina: {
@@ -689,16 +714,21 @@ const CRONOLOGIA = [
   ["5–6 ottobre 1789", "La folla porta la famiglia reale da Versailles alle Tuileries."],
   ["2 aprile 1791", "Muore Mirabeau, che cercava un accordo tra re e Rivoluzione."],
   ["18 aprile 1791", "La folla impedisce al re di andare a Saint-Cloud per Pasqua."],
-  ["20 giugno, ore 23 circa", "Dopo la visita di Lafayette, la famiglia esce travestita dalle Tuileries."],
-  ["21 giugno, ore 0:35", "La regina, che si era persa, raggiunge la carrozza di Fersen."],
-  ["21 giugno, ore 1:20", "Passaggio alla barriera della Villette; a Bondy si sale sulla berlina e Fersen se ne va."],
-  ["21 giugno, pomeriggio", "Guasto dopo Chaintrix; arrivo a Châlons con circa 4 ore di ritardo."],
-  ["21 giugno, pomeriggio", "Gli ussari di Choiseul hanno lasciato Pont-de-Somme-Vesle."],
-  ["21 giugno, ore 20 circa", "A Sainte-Menehould il mastro di posta Drouet riconosce il re."],
-  ["21 giugno, ore 23", "A Varennes manca il cambio di cavalli; Drouet blocca il ponte, Sauce ferma la berlina."],
-  ["22 giugno, ore 5:30", "Deslon offre di liberare il re con la forza; il re rifiuta."],
-  ["22 giugno, ore 7–8", "Romeuf porta il decreto dell'Assemblea; la berlina riparte per Parigi."],
-  ["25 giugno, sera", "Rientro a Parigi tra la folla silenziosa. Il re viene sospeso."],
+  ["20 giugno, 17:00–20:30", "Parigi (Tivoli e Tuileries): la regina passeggia con i figli a Tivoli; alle 20:30 il Delfino cena. Da dodici notti il cavaliere di Coigny esce alla stessa ora imitando il re."],
+  ["20 giugno, ~22:30", "Tuileries / Petit Carrousel: i bambini escono con Madame de Tourzel sul fiacre guidato da Fersen, che fa giri di depistaggio."],
+  ["20–21 giugno, 23:30–0:30", "Cortile delle Tuileries: il re si traveste; la regina incrocia la carrozza di La Fayette, si nasconde, si smarrisce e sale sul fiacre verso le 0:30."],
+  ["21 giugno, ~2:00", "Barriera Saint-Martin e Bondy: trasbordo porta a porta sulla berlina a sei cavalli; a Bondy si unisce il cabriolet con le due cameriere."],
+  ["21 giugno, alba e mattina", "Meaux, Montmirail, Étoges, Fromentières, Chaintrix: guasto alle tirelle; il re parla con i contadini; a Chaintrix viene riconosciuto ma non fermato. Verso le 7, a Parigi, si scopre la fuga."],
+  ["21 giugno, 16:00–16:30", "Châlons-sur-Marne: quasi 3 ore di ritardo; la popolazione applaude."],
+  ["21 giugno, 17:30", "Pont-de-Somme-Vesle: Choiseul, circondato da contadini armati, ritira i suoi 40 ussari."],
+  ["21 giugno, ~18:00", "Pont-de-Somme-Vesle: la berlina non trova nessuna scorta."],
+  ["21 giugno, 19:30–20:00", "Sainte-Menehould: Drouet riconosce il re confrontandolo con un assegnato da 50 lire; alle 21 parte all'inseguimento con Guillaume."],
+  ["21 giugno, ~21:30", "Clermont-en-Argonne: Damas (145 dragoni) non muove la scorta. Drouet taglia per i boschi e supera la berlina."],
+  ["21 giugno, 23:15–23:30", "Varennes-en-Argonne: cavalli spostati nella città bassa; Drouet sbarra il ponte sull'Aire; la berlina è fermata presso la casa di Sauce."],
+  ["22 giugno, 1:00–7:00", "Casa Sauce: verso le 2 il re ammette la sua identità; fallisce la liberazione tentata da Choiseul, Damas e Goguelat. Alle 6 arrivano Bayon e Romeuf; alle 7 si riparte per Parigi."],
+  ["22 giugno, 9:00", "Bouillé arriva a Varennes, troppo tardi."],
+  ["22–23 giugno", "Châlons e Dormans: scorta di circa 6.000 guardie nazionali; il 23 salgono a bordo Barnave, Pétion e Latour-Maubourg."],
+  ["25 giugno, pomeriggio/sera", "Parigi: barriera des Ternes, Champs-Élysées, Tuileries. Folla silenziosa e a capo coperto; il re è messo sotto sorveglianza."],
   ["17 luglio 1791", "Strage del Campo di Marte."],
   ["27 agosto 1791", "Dichiarazione di Pillnitz di Austria e Prussia."],
   ["21 gennaio 1793", "Luigi XVI viene ghigliottinato."],

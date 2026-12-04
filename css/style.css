@@ -171,6 +171,12 @@ h3 { font-size: 1.25rem; margin-top: 1.4em; border-bottom: 1px solid var(--oro);
   box-shadow: 0 10px 30px rgba(0,0,0,.5);
 }
 #dialogo.narratore #testo { font-style: italic; color: #e9dcbc; }
+#dialogo.intanto { background: rgba(58, 42, 22, .92); border: 2px dashed #e6c378; }
+#dialogo.intanto #nome { color: #f6c96a; letter-spacing: 1px; }
+#dialogo.intanto #nome::before { content: "⧗ "; }
+#dialogo.intanto #testo { font-style: italic; color: #f4e8cc; }
+#gioco.in-intanto #sfondo { filter: sepia(.9) brightness(.7); transition: filter .6s; }
+#sfondo { transition: filter .6s; }
 #nome { font-family: var(--font-titolo); color: #e6c378; font-size: 1.15rem; min-height: 1.2em; }
 #testo { margin: 4px 0 0; font-size: clamp(1.02rem, 2.6vw, 1.2rem); line-height: 1.5; }
 #avanti { position: absolute; right: 16px; bottom: 6px; color: #e6c378; opacity: 0; font-size: .8rem; }

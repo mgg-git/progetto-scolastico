@@ -22,7 +22,7 @@ Apri `index.html` in un browser (va bene anche sul telefono). Non serve installa
                  alternativa   ◆  ◆        ◆  ◆  ◆
 ```
 
-- La **linea centrale** è la storia vera ed è la più lunga (14 scene).
+- La **linea centrale** è la storia vera ed è la più lunga (15 scene), con orari e luoghi presi dalla cronologia reale del 20–25 giugno 1791.
 - Sopra e sotto ci sono **variazioni** (±1), da cui si può tornare alla storia vera.
 - Ai bordi ci sono le **storie alternative** (±2), che finiscono prima.
 - 43 scene e 12 finali.
